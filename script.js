@@ -1,4 +1,5 @@
 const canvas = document.getElementById("gameCanvas");
+const hitSound = new Audio("決定ボタンを押す44.mp3");
 const ctx = canvas.getContext("2d");
 
 let x = 400;
@@ -88,6 +89,15 @@ function collisionDetection() {
                 ) {
                     dy = -dy;
                     b.status = 0;
+                    console.log("ブロック衝突");
+                    hitSound.currentTime = 0;
+
+hitSound.play().then(() => {
+    console.log("ブロック音再生成功");
+}).catch(err => {
+    console.log("ブロック音エラー", err);
+});
+
                     score++;
                     if (score === brickRowCount * brickColumnCount) {
     alert("ゲームクリア！");
